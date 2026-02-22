@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Influx Digital • Renda extra online</title>
+    <!-- Fontes e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        /* Elementos decorativos dourados */
+        .gold-border {
+            border-bottom: 2px solid #D4AF37;
+            width: 80px;
+            margin: 0.5rem 0 1.5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title span {
+            color: #D4AF37;
+            border-bottom: 3px solid #D4AF37;
+            padding-bottom: 4px;
+        }
+
+        .gold-text {
+            color: #D4AF37;
+            font-weight: 500;
+        }
+
+        /* cabeçalho / hero */
+        .hero {
+            padding: 1.5rem 0 3rem 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .logo-icon {
+            font-size: 2.8rem;
+            color: #D4AF37;
+            background: #1f1f1f;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 1px solid #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            color: #b0b0b0;
+            letter-spacing: 1px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hero-left {
+            flex: 1 1 350px;
+        }
+
+        .hero-left h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #fff 0%, #D4AF37 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: #c0c0c0;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #D4AF37;
+            color: #D4AF37;
+            padding: 0.9rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: #D4AF37;
+            color: #0a0a0a;
+            box-shadow: 0 0 20px #D4AF37;
+        }
+
+        .hero-right {
+            flex: 1 1 350px;
+            background: rgba(212, 175, 55, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            padding: 2rem;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(212,175,55,0.2);
+        }
+
+        .hero-right h3 {
+            color: #D4AF37;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-right ul {
+            list-style: none;
+        }
+
+        .hero-right li {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-right i {
+            color: #D4AF37;
+            font-size: 1.3rem;
+        }
+
+        /* seção de apresentação */
+        .about {
+            background: #111111;
+            border-radius: 40px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            color: #ddd;
+        }
+
+        .about strong {
+            color: #D4AF37;
+        }
+
+        /* área de gráficos */
+        .charts-section {
+            margin: 4rem 0;
+        }
+
+        .charts-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            flex: 1 1 300px;
+            background: #0f0f0f;
+            border: 1px solid #2a2a2a;
+            border-radius: 30px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 15px 30px -10px black;
+            transition: transform 0.3s ease, border-color 0.3s;
+        }
+
+        .chart-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-6px);
+        }
+
+        .chart-card h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-card h3 i {
+            color: #D4AF37;
+            margin-right: 10px;
+        }
+
+        .chart-sub {
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            border-left: 3px solid #D4AF37;
+            padding-left: 15px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 260px;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        /* estatísticas em destaque */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            flex: 1 1 150px;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #D4AF37;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            color: #ccc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .gold-bar {
+            height: 4px;
+            width: 50px;
+            background: #D4AF37;
+            margin: 0.8rem auto;
+        }
+
+        /* footer */
+        footer {
+            border-top: 1px solid #2a2a2a;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            text-align: center;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        footer .gold-text {
+            font-size: 1rem;
+        }
+
+        /* responsividade */
+        @media (max-width: 700px) {
+            .container { padding: 1.5rem; }
+            .hero-left h2 { font-size: 2.4rem; }
+            .section-title { font-size: 1.8rem; }
+            .about { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- cabeçalho -->
+        <div class="hero">
+            <div class="logo-area">
+                <div class="logo-icon">
+                   <div class="logo-icon">
+                     <img src="influx.png" alt="Influx Digital" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                      </div>
+                </div>
+                <div class="logo-text">
+                    <h1>INFLUX DIGITAL</h1>
+                    <p>gerando fluxo de renda online</p>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h2>Renda extra começa com conhecimento</h2>
+                    <p>Ensino prático para você transformar horas livres em resultados reais, sem mistérios e com estratégias validadas.</p>
+                    <a href="#" class="btn"><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>Quero aprender</a>
+                </div>
+                <div class="hero-right">
+                    <h3>✔ na prática</h3>
+                    <ul>
+                        <li><i class="fas fa-circle-check"></i> Marketing digital</li>
+                        <li><i class="fas fa-circle-check"></i> Criação de conteúdo</li>
+                        <li><i class="fas fa-circle-check"></i> Monetização de tráfego</li>
+                        <li><i class="fas fa-circle-check"></i> Modelos escaláveis</li>
+                    </ul>
+                    <div style="margin-top: 1.5rem; font-style: italic; color: #D4AF37;">“do zero à primeira venda”</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- apresentação do projeto -->
+        <div class="about">
+            <h2 class="section-title"><span>O projeto</span> Influx Digital</h2>
+            <div class="gold-border"></div>
+            <p>Nossa missão é ensinar pessoas comuns a <strong>gerar renda extra pela internet</strong> de forma ética e consistente. Combinamos estratégias de tráfego orgânico e pago, criação de produtos digitais e copywriting. Os gráficos abaixo ilustram o potencial de crescimento e rentabilidade que nossos alunos costumam alcançar ao aplicar o método Influx.</p>
+        </div>
+
+        <!-- gráficos de crescimento e rentabilidade -->
+        <div class="charts-section">
+            <h2 class="section-title" style="text-align: center;"><span>Potencial</span> em números</h2>
+            <div class="gold-border" style="margin-left: auto; margin-right: auto;"></div>
+
+            <div class="charts-grid">
+                <!-- Card gráfico 1: Crescimento -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-line"></i> Crescimento acumulado</h3>
+                    <div class="chart-sub">Evolução típica de receita (primeiros 6 meses)</div>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <p style="margin-top: 1.2rem; color:#aaa; font-size:0.9rem;"><i class="fas fa-arrow-up gold-text"></i> Projeção baseada em mais de 200 alunos</p>
+                </div>
+
+                <!-- Card gráfico 2: Rentabilidade mensal -->
+                <div class="chart-card">
+                    <h3><i class="fas fa-coins"></i> Rentabilidade mensal</h3>
+                    <div class="chart-sub">Lucro líquido médio por mês (R$)</div>
+                    <div class="chart-container">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                    <p style="margin-top: 1.2rem; color:#aaa; font-size:0.9rem;"><i class="fas fa-chart-bar gold-text"></i> Rentabilidade recorrente e escalável</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- estatísticas de destaque -->
+        
+        </div>
+
+        <!-- rodapé -->
+        <footer>
+            <p><span class="gold-text">Influx Digital</span> — despertando potenciais desde 2025</p>
+            <p style="margin-top: 0.5rem;">inspirado na força do preto e dourado · dados ilustrativos</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            // configuração padrão para gráficos com tema dark + dourado
+            Chart.defaults.color = '#dddddd';
+            Chart.defaults.borderColor = '#333333';
+
+            // 1. GRÁFICO DE CRESCIMENTO (LINHA)
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'],
+                    datasets: [{
+                        label: 'Receita (R$)',
+                        data: [480, 1250, 2700, 5100, 9200, 15800],
+                        borderColor: '#D4AF37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.08)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#D4AF37',
+                        pointBorderColor: '#0a0a0a',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        tension: 0.2,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: '#1a1a1a', titleColor: '#D4AF37' }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#2a2a2a' },
+                            ticks: { color: '#b0b0b0' }
+                        },
+                        y: {
+                            grid: { color: '#2a2a2a' },
+                            ticks: { 
+                                color: '#b0b0b0',
+                                callback: function(value) { return 'R$ ' + value; }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. GRÁFICO DE RENTABILIDADE (BARRAS) 
+            const ctxProfit = document.getElementById('profitChart').getContext('2d');
+            new Chart(ctxProfit, {
+                type: 'bar',
+                data: {
+                    labels: ['Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'],
+                    datasets: [{
+                        label: 'Lucro líquido (R$)',
+                        data: [210, 670, 1420, 2800, 4900, 8300],
+                        backgroundColor: '#D4AF37',
+                        borderRadius: 8,
+                        barPercentage: 0.6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: '#1a1a1a', titleColor: '#D4AF37' }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#b0b0b0' }
+                        },
+                        y: {
+                            grid: { color: '#2a2a2a' },
+                            ticks: { 
+                                color: '#b0b0b0',
+                                callback: function(value) { return 'R$ ' + value; }
+                            }
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+
+    <!-- ajuste adicional para contraste (garantir legibilidade) -->
+    <style>
+        /* pequenos ajustes de contraste */
+        .hero-right li i, .chart-card h3 i { filter: drop-shadow(0 0 5px #D4AF37); }
+        .btn { font-weight: 600; }
+        .chart-card canvas { filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3)); }
+    </style>
+</body>
+</html>
